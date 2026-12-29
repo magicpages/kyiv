@@ -1,0 +1,23 @@
+<section id="contact" class="theme-cta-bottom section bg-deep">
+    <div class="wrap grid items-center gap-14 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-24">
+        <div class="max-w-[42.5rem]">
+            {{#if @custom.cta_title}}
+                <h2 class="section-title mb-7 text-on-deep">{{@custom.cta_title}}</h2>
+            {{/if}}
+            {{#if @custom.cta_subtitle}}
+                <p class="mb-8 max-w-[35rem] text-[1.1875rem] leading-relaxed text-on-deep-muted">{{@custom.cta_subtitle}}</p>
+            {{/if}}
+            <div class="flex flex-wrap gap-3.5">
+                {{#if @custom.cta_url}}
+                    <a href="{{@custom.cta_url}}" class="pill pill-light">{{@custom.cta_url_text}} {{> icons/arrow}}</a>
+                {{/if}}
+                {{#if @custom.phone}}
+                    <a href="{{> phone-href}}" class="pill pill-ghost">{{@custom.phone}}</a>
+                {{/if}}
+            </div>
+        </div>
+        {{#foreach contact}}
+            <div class="contact-card rounded-3xl bg-page p-9">{{content}}</div>
+        {{/foreach}}
+    </div>
+</section>

@@ -1,0 +1,18 @@
+{{!-- Portrait in the shape chosen in the portrait_shape setting.
+Parameters: photo, alt, sizes, class, eager (true for the hero). --}}
+<figure class="portrait portrait--{{#match @custom.portrait_shape "Rounded"}}rounded{{else match @custom.portrait_shape "Rectangle"}}rectangle{{else match @custom.portrait_shape "Circle"}}circle{{else match @custom.portrait_shape "Original (no crop)"}}original{{else}}arch{{/match}} {{class}}">
+    {{#if photo}}
+        <img
+            src="{{img_url photo size="l"}}"
+            srcset="{{img_url photo size="s"}} 300w,
+                    {{img_url photo size="m"}} 600w,
+                    {{img_url photo size="l"}} 1200w"
+            sizes="{{#if sizes}}{{sizes}}{{else}}(min-width: 1024px) 480px, 90vw{{/if}}"
+            alt="{{alt}}"
+            {{#if eager}}fetchpriority="high"{{else}}loading="lazy"{{/if}}
+            decoding="async"
+        >
+    {{else}}
+        <div class="portrait-placeholder" aria-hidden="true"></div>
+    {{/if}}
+</figure>

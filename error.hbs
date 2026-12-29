@@ -1,0 +1,14 @@
+{{!< default}}
+{{> header}}
+
+<main id="main" class="wrap section text-center">
+    <div class="mx-auto max-w-[44rem]">
+        <h1 class="mb-6 font-serif text-ink" style="font-size: clamp(2.5rem, 1.6rem + 3vw, 4.25rem); line-height: 1.08;">{{t "Whoops – we found an error!"}}</h1>
+        {{#if message}}
+            <p class="mb-8 text-[1.25rem] leading-relaxed">{{message}} ({{statusCode}})</p>
+        {{/if}}
+        <a href="{{@site.url}}" class="pill pill-deep mt-4">{{t "Go back to the homepage"}}</a>
+    </div>
+</main>
+
+{{> footer}}

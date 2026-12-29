@@ -1,0 +1,31 @@
+{{!-- What follows a post, chosen in the post_ending setting. --}}
+{{#match @custom.post_ending "Booking box"}}
+    {{#if @custom.cta_url}}
+        <aside class="wrap mt-6 max-w-[920px]">
+            <div class="flex flex-col items-center gap-10 rounded-[28px] bg-deep px-8 py-12 md:flex-row md:px-14">
+                <div class="flex-1">
+                    <p class="mono mb-4 text-soft">{{t "Written by {name}" name=primary_author.name}}</p>
+                    {{#if @custom.cta_title}}
+                        <h2 class="mb-7 font-serif text-[2.5rem] leading-[1.15] text-on-deep">{{@custom.cta_title}}</h2>
+                    {{/if}}
+                    <div class="flex flex-wrap gap-3">
+                        <a href="{{@custom.cta_url}}" class="pill pill-sm pill-light">{{@custom.cta_url_text}} {{> icons/arrow}}</a>
+                        {{#if @custom.phone}}
+                            <a href="{{> phone-href}}" class="pill pill-sm pill-ghost">{{@custom.phone}}</a>
+                        {{/if}}
+                    </div>
+                </div>
+                {{#if primary_author.profile_image}}
+                    {{> portrait photo=primary_author.profile_image alt=primary_author.name sizes="220px" class="w-[220px] shrink-0"}}
+                {{/if}}
+            </div>
+        </aside>
+    {{/if}}
+{{/match}}
+{{#match @custom.post_ending "Newsletter sign-up"}}
+    {{#if @site.members_enabled}}
+        {{#unless @member}}
+            <div class="mt-6">{{> newsletter}}</div>
+        {{/unless}}
+    {{/if}}
+{{/match}}

@@ -1,0 +1,8 @@
+{{!-- Template for Ghost's navigation helper. Only items passed through the helper
+let the url helper add the subdirectory of sites such as example.com/blog/;
+items read from @site.navigation don't. The page header is in header.hbs. --}}
+{{#foreach navigation}}
+    <li class="nav-{{slug}}{{#if current}} nav-current{{/if}}">
+        <a href="{{url}}">{{label}}</a>
+    </li>
+{{/foreach}}

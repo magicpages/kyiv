@@ -1,0 +1,61 @@
+<footer class="site-footer theme-footer bg-page">
+    <div class="wrap pb-10 pt-20">
+        <div class="grid grid-cols-1 gap-12 break-words lg:grid-cols-[minmax(0,26rem)_14rem_minmax(0,1fr)]">
+            <div>
+                <p class="m-0 font-serif text-[1.75rem] leading-tight text-ink">
+                    {{> site-line}}
+                </p>
+            </div>
+
+            <div>
+                <h2 class="mono mb-3 text-[0.6875rem] text-accent-small">{{t "Pages"}}</h2>
+                <ul class="footer-pages flex flex-col gap-2 text-base">
+                    {{navigation}}
+                </ul>
+            </div>
+
+            <div>
+                <h2 class="mono mb-3 text-[0.6875rem] text-accent-small">{{t "Contact"}}</h2>
+                {{#get "pages" filter="tag:hash-contact" limit="1"}}
+                    {{#foreach pages}}
+                        <div class="footer-contact">{{content}}</div>
+                    {{/foreach}}
+                {{/get}}
+                <div class="mt-4 flex gap-2.5">
+                    {{#social_accounts @site}}
+                        <a href="{{href}}" target="_blank" rel="noopener" aria-label="{{name}}"
+                            class="flex h-9 w-9 items-center justify-center rounded-full border border-rule text-ink hover:border-ink">
+                            {{#> (concat "icons/" type)}}
+                                <span class="text-xs">{{name}}</span>
+                            {{/undefined}}
+                        </a>
+                    {{/social_accounts}}
+                </div>
+            </div>
+        </div>
+
+        {{#get "pages" filter="tag:hash-footer-note" limit="1"}}
+            {{#foreach pages}}
+                <div class="footer-note mt-12 rounded-2xl bg-tint px-7 py-5 text-base text-ink">{{content}}</div>
+            {{/foreach}}
+        {{/get}}
+
+        <div class="mt-12 flex flex-col justify-between gap-4 md:flex-row md:items-center">
+            <p class="theme-footer-copyright mono m-0 text-[0.6875rem]">© {{date format="YYYY"}} {{> site-name}}</p>
+            <nav class="legal-nav" aria-label="{{t "Legal"}}">
+                <ul>
+                    {{navigation type="secondary"}}
+                    {{#if @site.members_enabled}}
+                        <li>
+                            {{#if @member}}
+                                <a href="#/portal/account" data-portal="account">{{t "Account"}}</a>
+                            {{else}}
+                                <a href="#/portal/signin" data-portal="signin">{{t "Sign in"}}</a>
+                            {{/if}}
+                        </li>
+                    {{/if}}
+                </ul>
+            </nav>
+        </div>
+    </div>
+</footer>

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Help with your Magic Pages site
+    url: https://www.magicpages.co/help/
+    about: Setting up Kyiv on a Magic Pages site? The Help Center and our support team can help.
+  - name: Security problem
+    url: https://github.com/magicpages/kyiv/security/policy
+    about: Please report it privately, as SECURITY.md describes.

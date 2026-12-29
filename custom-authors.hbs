@@ -1,0 +1,34 @@
+{{!< default}}
+{{> header}}
+
+<main id="main">
+    {{#post}}
+        {{> page-title}}
+        {{#if html}}
+            <div class="gh-content mb-16 px-6 lg:px-0">
+                {{content}}
+            </div>
+        {{/if}}
+    {{/post}}
+
+    {{#get "authors" limit="100" include="count.posts" order="count.posts desc"}}
+        <div class="wrap section pt-0 lg:pt-0">
+            <div class="grid gap-x-10 gap-y-16 md:grid-cols-2 lg:grid-cols-3">
+                {{#foreach authors}}
+                    <article class="author-card">
+                        <a href="{{url}}" class="group block">
+                            {{> portrait photo=profile_image alt=name sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 90vw" class="mb-8 w-full max-w-[320px]"}}
+                            <h2 class="mb-2 font-serif text-[1.75rem] leading-tight text-ink group-hover:text-accent-small">{{name}}</h2>
+                            <p class="mono mb-4 text-[0.75rem]">{{plural count.posts empty=(t "No posts") singular=(t "% post") plural=(t "% posts")}}</p>
+                            {{#if bio}}
+                                <p class="m-0 text-base leading-relaxed">{{bio}}</p>
+                            {{/if}}
+                        </a>
+                    </article>
+                {{/foreach}}
+            </div>
+        </div>
+    {{/get}}
+</main>
+
+{{> footer}}

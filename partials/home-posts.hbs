@@ -1,0 +1,14 @@
+{{!-- Homepage posts section: `title` is the heading, `posts` comes from the
+surrounding {{#get}}. --}}
+<section class="section">
+    <div class="wrap">
+        <div class="mb-12 flex items-end justify-between gap-6">
+            <h2 class="section-title">{{title}}</h2>
+        </div>
+        <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+            {{#foreach posts}}
+                {{> post-card}}
+            {{/foreach}}
+        </div>
+    </div>
+</section>

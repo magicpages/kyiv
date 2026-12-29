@@ -1,0 +1,153 @@
+{
+  "name": "theme-kyiv",
+  "description": "A Ghost theme for practitioners who want bookings",
+  "demo": "https://kyiv.magicpages.co/",
+  "version": "3.0.0",
+  "engines": {
+    "ghost": ">=6.38.0"
+  },
+  "license": "MIT",
+  "screenshots": {
+    "desktop": "assets/screenshot-desktop.png"
+  },
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build",
+    "preview": "vite preview",
+    "zip": "npm run build && rm -rf dist && mkdir -p dist/kyiv/assets && cp -R assets/built assets/css assets/fonts assets/js dist/kyiv/assets/ && cp -R *.hbs package.json partials members locales README.md CUSTOMIZATION.md LICENSE THIRD-PARTY-NOTICES.md licenses dist/kyiv/ && find dist/kyiv -name .DS_Store -delete && cd dist && zip -qr theme-kyiv.zip kyiv && rm -rf kyiv",
+    "validate": "gscan .",
+    "test": "gscan . --verbose",
+    "test:ci": "gscan --fatal --verbose .",
+    "pretest": "npm run build",
+    "preship": "npm test",
+    "ship": "STATUS=$(git status --porcelain); echo $STATUS; if [ -z \"$STATUS\" ]; then npm version patch && git push --follow-tags; fi",
+    "lint": "editorconfig-checker && prettier --check .",
+    "format": "prettier --write ."
+  },
+  "author": {
+    "name": "Magic Pages",
+    "email": "help@magicpages.co",
+    "url": "https://www.magicpages.co"
+  },
+  "gpm": {
+    "type": "theme",
+    "categories": [
+      "Freelancer",
+      "Business"
+    ]
+  },
+  "keywords": [
+    "ghost",
+    "theme",
+    "ghost-theme",
+    "therapist",
+    "practitioner",
+    "booking",
+    "magicpages"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/magicpages/kyiv.git"
+  },
+  "bugs": "https://github.com/magicpages/kyiv/issues",
+  "devDependencies": {
+    "@fontsource/dm-mono": "^6.0.0",
+    "@fontsource/dm-sans": "^6.0.1",
+    "@fontsource/fraunces": "^6.0.2",
+    "autoprefixer": "^10.4.20",
+    "editorconfig-checker": "^6.2.0",
+    "gscan": "^6.8.0",
+    "postcss": "^8.4.49",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^3.4.17",
+    "vite": "^6.0.3"
+  },
+  "browserslist": [
+    "defaults"
+  ],
+  "config": {
+    "card_assets": true,
+    "posts_per_page": 15,
+    "image_sizes": {
+      "xxs": {
+        "width": 30
+      },
+      "xs": {
+        "width": 100
+      },
+      "s": {
+        "width": 300
+      },
+      "m": {
+        "width": 600
+      },
+      "l": {
+        "width": 1200
+      },
+      "xl": {
+        "width": 2000
+      }
+    },
+    "custom": {
+      "cta_url": {
+        "type": "text",
+        "default": "/contact/",
+        "description": "Booking link: header, hero, services, closing section and the end of posts"
+      },
+      "cta_url_text": {
+        "type": "text",
+        "default": "Book a session"
+      },
+      "phone": {
+        "type": "text",
+        "description": "Shown in the header and the closing section. Leave empty to hide"
+      },
+      "portrait_shape": {
+        "type": "select",
+        "options": [
+          "Arch",
+          "Rounded",
+          "Rectangle",
+          "Circle",
+          "Original (no crop)"
+        ],
+        "default": "Arch"
+      },
+      "background_color": {
+        "type": "color",
+        "default": "#faf7f0"
+      },
+      "cta_title": {
+        "type": "text",
+        "default": "Ready to take the next step?",
+        "description": "Heading of the closing section and of the booking box after posts"
+      },
+      "cta_subtitle": {
+        "type": "text",
+        "default": "Get in touch to book a first session.",
+        "group": "homepage"
+      },
+      "about_url_text": {
+        "type": "text",
+        "default": "Read more",
+        "group": "homepage"
+      },
+      "post_ending": {
+        "type": "select",
+        "options": [
+          "Booking box",
+          "Newsletter sign-up",
+          "Nothing"
+        ],
+        "default": "Booking box",
+        "group": "post"
+      },
+      "enable_share_buttons": {
+        "type": "boolean",
+        "default": false,
+        "group": "post"
+      }
+    }
+  },
+  "homepage": "https://github.com/magicpages/kyiv"
+}

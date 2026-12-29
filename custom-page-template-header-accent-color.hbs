@@ -1,0 +1,33 @@
+{{!< default}}
+{{> header}}
+
+<main id="main">
+{{#post}}
+    <article class="{{post_class}} pb-24">
+        {{#match @page.show_title_and_feature_image}}
+            <header class="mb-16 bg-deep">
+                <div class="wrap max-w-[920px] py-16 text-center lg:py-24">
+                    <h1 class="{{#if custom_excerpt}}mb-6{{else}}m-0{{/if}} font-serif text-on-deep" style="font-size: clamp(2.5rem, 1.6rem + 3vw, 4.25rem); line-height: 1.08;">{{title}}</h1>
+                    {{#if custom_excerpt}}
+                        <p class="mx-auto m-0 max-w-[40rem] text-[1.25rem] leading-relaxed text-on-deep-muted">{{custom_excerpt}}</p>
+                    {{/if}}
+                </div>
+            </header>
+            {{#if feature_image}}
+                <figure class="wrap mb-16">
+                    <img src="{{img_url feature_image size="xl"}}"
+                        srcset="{{img_url feature_image size="m"}} 600w, {{img_url feature_image size="l"}} 1200w, {{img_url feature_image size="xl"}} 2000w"
+                        sizes="(min-width: 1312px) 1248px, 100vw"
+                        alt="{{feature_image_alt}}" class="w-full rounded-3xl object-cover" fetchpriority="high">
+                </figure>
+            {{/if}}
+        {{/match}}
+
+        <div class="gh-content px-6 lg:px-0">
+            {{content}}
+        </div>
+    </article>
+{{/post}}
+</main>
+
+{{> footer}}

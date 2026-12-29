@@ -1,0 +1,16 @@
+{{!-- Newsletter sign-up. Texts are translated theme strings; the site title says whose newsletter it is. --}}
+<section class="theme-cta section bg-tint">
+    <div class="wrap max-w-[760px] text-center">
+        <h2 class="section-title mb-5">{{t "Get new posts by email"}}</h2>
+        <p class="mx-auto mb-8 max-w-[34rem] text-[1.125rem] leading-relaxed">{{t "No spam. Unsubscribe at any time."}}</p>
+        <form data-members-form="subscribe" class="mx-auto flex max-w-[34rem] flex-col gap-3 sm:flex-row" id="membership-form">
+            <label class="sr-only" for="newsletter-email">{{t "Your email address"}}</label>
+            <input id="newsletter-email" data-members-email type="email" required placeholder="{{t "Your email address"}}"
+                class="min-w-0 flex-1 rounded-full border border-rule bg-page px-6 py-3.5 text-base text-ink placeholder:text-muted focus:border-ink focus:outline-none">
+            <button type="submit" class="pill pill-deep">{{t "Subscribe"}}</button>
+        </form>
+        <p id="form-loading" class="hidden mt-4 text-sm">{{t "Sending…"}}</p>
+        <p id="form-success" class="hidden mt-4 text-sm text-ink">{{t "Check your inbox to confirm your subscription."}}</p>
+        <p id="form-error" class="hidden mt-4 text-sm text-ink">{{t "Something went wrong. Please try again."}}</p>
+    </div>
+</section>

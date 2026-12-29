@@ -1,0 +1,66 @@
+name: Bug report
+description: Something in the theme looks or works wrong.
+title: 'Bug: '
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. For a security problem, don't open an issue: follow SECURITY.md.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: What you see, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to …
+        2. Click …
+        3. See …
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Page where it happens
+      description: A public URL, if you have one.
+  - type: input
+    id: kyiv
+    attributes:
+      label: Kyiv version
+      description: Settings → Design → Change theme shows it, or package.json.
+      placeholder: '3.0.0'
+    validations:
+      required: true
+  - type: input
+    id: ghost
+    attributes:
+      label: Ghost version
+      placeholder: '6.83.0'
+    validations:
+      required: true
+  - type: dropdown
+    id: device
+    attributes:
+      label: Where you see it
+      multiple: true
+      options:
+        - Desktop
+        - Tablet
+        - Phone
+  - type: input
+    id: browser
+    attributes:
+      label: Browser
+      placeholder: Firefox 147, Safari 19 on iOS, …
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: For anything visual. Drag images in here.

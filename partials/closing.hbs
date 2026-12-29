@@ -1,0 +1,9 @@
+{{!-- Closing section: cta_title, cta_subtitle, the booking button, the phone,
+and the #contact page as a card. Shown when there is a contact page or a title. --}}
+{{#get "pages" filter="tag:hash-contact" limit="1"}}
+    {{> closing-section contact=pages}}
+{{else}}
+    {{#if @custom.cta_title}}
+        {{> closing-section}}
+    {{/if}}
+{{/get}}

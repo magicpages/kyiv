@@ -1,0 +1,154 @@
+{{!< default}}
+{{> header}}
+
+<main id="main">
+
+    {{!-- Hero: the page tagged #hero. Its content is the headline (italic set
+    in the editor), the paragraph and an optional button card; its feature
+    image is the portrait. Without a #hero page the site title, description
+    and cover image stand in. --}}
+    <section class="hero">
+        <div class="wrap grid items-center gap-14 pb-20 pt-10 lg:grid-cols-[minmax(0,1fr)_480px] lg:gap-20 lg:pb-24">
+            {{#get "pages" filter="tag:hash-hero" limit="1"}}
+                {{#foreach pages}}
+                    <div class="hero-copy">
+                        <div class="hero-content">{{content}}</div>
+                        {{> hero-book}}
+                    </div>
+                    {{> portrait photo=feature_image alt=feature_image_alt eager=true class="w-full max-w-[480px] justify-self-center lg:justify-self-end"}}
+                {{/foreach}}
+            {{else}}
+                <div class="hero-copy">
+                    <h1>{{> site-name}}</h1>
+                    {{#if @site.description}}<p>{{@site.description}}</p>{{/if}}
+                    {{> hero-book}}
+                </div>
+                {{> portrait photo=@site.cover_image alt=@site.title eager=true class="w-full max-w-[480px] justify-self-center lg:justify-self-end"}}
+            {{/get}}
+        </div>
+    </section>
+
+    {{!-- Strip: titles of the #features pages, each linking to its page. --}}
+    {{#get "pages" filter="tag:hash-features" order="slug asc" limit="20"}}
+        {{#if pages}}
+            <section class="strip" aria-label="{{t "Topics"}}">
+                <div class="strip-track">
+                    <ul class="strip-list">
+                        {{#foreach pages}}<li><a href="{{url}}">{{title}}</a></li>{{/foreach}}
+                    </ul>
+                    {{!-- Second copy for the seamless loop; hidden from assistive tech. --}}
+                    <ul class="strip-list" aria-hidden="true">
+                        {{#foreach pages}}<li><a href="{{url}}" tabindex="-1">{{title}}</a></li>{{/foreach}}
+                    </ul>
+                </div>
+            </section>
+        {{/if}}
+    {{/get}}
+
+    {{!-- "Is this you": the page tagged #audience, an ordered list. --}}
+    {{#get "pages" filter="tag:hash-audience" limit="1"}}
+        {{#foreach pages}}
+            <section id="audience" class="section signs">
+                <div class="wrap">
+                    <h2 class="section-title mb-14 max-w-[40rem]">{{title}}</h2>
+                    <div class="text-ink">{{content}}</div>
+                </div>
+            </section>
+        {{/foreach}}
+    {{/get}}
+
+    {{!-- Quote: the featured #testimonials page (or the first one). --}}
+    {{#get "pages" filter="tag:hash-testimonials" order="featured desc, slug asc" limit="1"}}
+        {{#foreach pages}}
+            <section class="quote bg-tint py-24 lg:py-28">
+                <figure class="wrap my-0 flex max-w-[1040px] flex-col items-center gap-7 text-center">
+                    <span class="font-serif text-[7.5rem] leading-[0.6] text-accent-large" aria-hidden="true">“</span>
+                    <blockquote class="m-0">{{content}}</blockquote>
+                    <figcaption class="mono text-accent-small">{{title}}</figcaption>
+                </figure>
+            </section>
+        {{/foreach}}
+    {{/get}}
+
+    {{!-- Services: the page tagged #services, product cards shown as rows. --}}
+    {{#get "pages" filter="tag:hash-services" limit="1"}}
+        {{#foreach pages}}
+            <section id="services" class="section services">
+                <div class="wrap">
+                    <div class="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+                        <h2 class="section-title max-w-[40rem]">{{title}}</h2>
+                        {{#if custom_excerpt}}<p class="m-0 max-w-[22.5rem] text-[1.0625rem] leading-relaxed">{{custom_excerpt}}</p>{{/if}}
+                    </div>
+                    <div class="services-list">{{content}}</div>
+                </div>
+            </section>
+        {{/foreach}}
+    {{/get}}
+
+    {{!-- Steps: the page tagged #steps, an ordered list. --}}
+    {{#get "pages" filter="tag:hash-steps" limit="1"}}
+        {{#foreach pages}}
+            <section id="steps" class="section steps bg-paper" style="--step-label: '{{t "Step"}}'">
+                <div class="wrap">
+                    <h2 class="section-title mb-12 max-w-[44rem]">{{title}}</h2>
+                    {{content}}
+                </div>
+            </section>
+        {{/foreach}}
+    {{/get}}
+
+    {{!-- About: the page with the slug "about". --}}
+    {{#get "pages" filter="slug:about" limit="1"}}
+        {{#foreach pages}}
+            <section id="about" class="section">
+                <div class="wrap grid items-center gap-14 lg:grid-cols-[440px_minmax(0,1fr)] lg:gap-28">
+                    {{> portrait photo=feature_image alt=feature_image_alt class="w-full max-w-[440px]"}}
+                    <div class="max-w-[42.5rem]">
+                        <h2 class="section-title mb-6">{{title}}</h2>
+                        {{#if custom_excerpt}}<p class="mb-8 text-[1.1875rem] leading-relaxed">{{custom_excerpt}}</p>{{/if}}
+                        <a href="{{url}}" class="font-semibold text-ink underline underline-offset-4 hover:text-accent-small">{{#if @custom.about_url_text}}{{@custom.about_url_text}}{{else}}{{t "Read more"}}{{/if}} <span aria-hidden="true">→</span></a>
+                    </div>
+                </div>
+            </section>
+        {{/foreach}}
+    {{/get}}
+
+    {{!-- FAQ: the page tagged #faq, toggle cards. --}}
+    {{#get "pages" filter="tag:hash-faq" limit="1"}}
+        {{#foreach pages}}
+            <section id="faq" class="section faq bg-paper">
+                <div class="wrap grid gap-12 lg:grid-cols-[400px_minmax(0,1fr)] lg:gap-24">
+                    <div>
+                        <h2 class="section-title mb-6 lg:text-[3.25rem]">{{title}}</h2>
+                        {{#if custom_excerpt}}<p class="m-0 text-[1.0625rem] leading-relaxed">{{custom_excerpt}}</p>{{/if}}
+                    </div>
+                    <div>{{content}}</div>
+                </div>
+            </section>
+        {{/foreach}}
+    {{/get}}
+
+    {{!-- Newsletter: only on sites that end posts with a sign-up. --}}
+    {{#match @custom.post_ending "Newsletter sign-up"}}
+        {{#if @site.members_enabled}}
+            {{> newsletter}}
+        {{/if}}
+    {{/match}}
+
+    {{!-- Posts: the featured ones if there are any, otherwise the latest. --}}
+    {{#get "posts" filter="featured:true" limit="3" include="tags"}}
+        {{#if posts}}
+            {{> home-posts title=(t "Featured posts")}}
+        {{else}}
+            {{#get "posts" limit="3" include="tags"}}
+                {{#if posts}}
+                    {{> home-posts title=(t "Latest posts")}}
+                {{/if}}
+            {{/get}}
+        {{/if}}
+    {{/get}}
+
+    {{> closing}}
+</main>
+
+{{> footer}}

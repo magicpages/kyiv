@@ -1,0 +1,39 @@
+<header class="site-header">
+    <div class="wrap flex min-h-[88px] flex-wrap items-center justify-between gap-x-10 gap-y-3 py-5">
+        <a href="{{@site.url}}" class="flex items-center">
+            {{#if @site.logo}}
+                <img src="{{img_url @site.logo size="s"}}" alt="{{> site-name}}" class="h-11 w-auto"
+                    srcset="{{img_url @site.logo size="s"}} 300w, {{img_url @site.logo size="m"}} 600w"
+                    sizes="200px" fetchpriority="high">
+            {{else}}
+                <span class="font-serif text-[1.625rem] leading-tight text-ink">{{> site-name}}</span>
+            {{/if}}
+        </a>
+
+        <nav id="navbar-cta" class="site-nav order-last hidden w-full lg:order-none lg:block lg:w-auto" aria-label="{{t "Main"}}">
+            <ul class="flex flex-col gap-4 pb-4 text-base lg:flex-row lg:gap-9 lg:pb-0">
+                {{navigation}}
+            </ul>
+        </nav>
+
+        <div class="flex items-center gap-4 lg:gap-6">
+            {{#if @custom.phone}}
+                <a href="{{> phone-href}}" class="hidden text-base font-medium text-ink hover:text-accent-small xl:inline">{{@custom.phone}}</a>
+            {{/if}}
+            <button data-ghost-search class="text-ink hover:text-accent-small" aria-label="{{t "Search"}}">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+            </button>
+            {{#if @custom.cta_url}}
+                <a href="{{@custom.cta_url}}" class="pill pill-sm pill-deep hidden sm:inline-flex">{{@custom.cta_url_text}}</a>
+            {{/if}}
+            <button data-collapse-toggle="navbar-cta" type="button" class="text-ink lg:hidden" aria-controls="navbar-cta" aria-expanded="false">
+                <span class="sr-only">{{t "Open main menu"}}</span>
+                <svg class="h-6 w-6" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-width="1.75" d="M4 7h16M4 12h16M4 17h16" />
+                </svg>
+            </button>
+        </div>
+    </div>
+</header>

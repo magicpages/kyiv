@@ -1,0 +1,69 @@
+name: CI
+
+# Formatting, gscan, committed build output and the release zip. The browser
+# checks are in qa.yml.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: Lint, gscan, build, zip
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci --no-audit --no-fund
+
+      # .editorconfig rules for every file, plus Prettier for CSS, JS, JSON and
+      # YAML. Templates are checked by editorconfig only.
+      - name: Lint
+        run: npm run lint
+
+      - name: gscan (Ghost 6.x)
+        run: npx gscan --fatal --verbose .
+
+      - name: Build
+        run: npm run build
+
+      # assets/built/ is committed so that installing the theme from the
+      # repository works. The build is reproducible, so a dirty tree means the
+      # committed output is stale.
+      - name: assets/built/ matches the sources
+        run: |
+          drift=$(git status --porcelain -- assets/built)
+          if [ -n "$drift" ]; then
+            echo "$drift"
+            echo "::error::assets/built/ does not match a fresh build. Run 'npm run build' and commit the result."
+            exit 1
+          fi
+
+      - name: Package zip
+        run: npm run zip
+
+      # Lets a reviewer install the theme from a pull request without building it.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: theme-kyiv
+          path: dist/theme-kyiv.zip
+          if-no-files-found: error
+          retention-days: 14

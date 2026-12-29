@@ -1,0 +1,15 @@
+{{!< ../default}}
+
+{{#if @member.paid}}
+
+    {{! Logged in, paying member: Show account info }}
+
+{{else if @member}}
+
+    {{! Logged in, not paying: Link to checkout }}
+
+{{else}}
+
+    {{! Not logged in: Redirect to signin }}
+
+{{/if}}

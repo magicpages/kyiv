@@ -1,0 +1,15 @@
+routes:
+
+collections:
+  /blog/:
+    permalink: /blog/{slug}/
+    template: blog
+    data: tag.blog
+
+  /:
+    permalink: /{slug}/
+    template: index
+
+taxonomies:
+  tag: /tag/{slug}/
+  author: /author/{slug}/

@@ -1,0 +1,14 @@
+{{!< ../default}}
+{{#if @member.paid}}
+
+    {{! Logged in, paying member: Redirect home }}
+
+{{else if @member}}
+
+    {{! Logged in, not paying: Check out }}
+
+{{else}}
+
+    {{! Not logged in: Sign up }}
+
+{{/if}}

@@ -1,0 +1,15 @@
+{{#match pages ">" 1}}
+    <nav class="theme-pagination mt-16 grid grid-cols-[1fr_auto_1fr] items-center gap-4" aria-label="{{t "Pagination"}}">
+        <div>
+            {{#if prev}}
+                <a href="{{page_url prev}}" class="pill pill-sm pill-outline"><span aria-hidden="true">←</span> {{t "Newer"}}</a>
+            {{/if}}
+        </div>
+        <p class="mono m-0 text-center text-[0.75rem]">{{t "Page"}} {{page}} {{t "of"}} {{pages}}</p>
+        <div class="text-right">
+            {{#if next}}
+                <a href="{{page_url next}}" class="pill pill-sm pill-outline">{{t "Older"}} <span aria-hidden="true">→</span></a>
+            {{/if}}
+        </div>
+    </nav>
+{{/match}}

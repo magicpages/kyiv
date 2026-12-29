@@ -1,0 +1,34 @@
+{{!< default}}
+{{> header}}
+
+<main id="main">
+    {{#author}}
+        <header class="wrap pb-16 pt-12 lg:pt-16 {{#if profile_image}}grid items-center gap-14 lg:grid-cols-[320px_minmax(0,1fr)] lg:gap-20{{else}}max-w-[920px] text-center{{/if}}">
+            {{#if profile_image}}
+                {{> portrait photo=profile_image alt=name eager=true sizes="(min-width: 1024px) 320px, 80vw" class="w-full max-w-[320px] justify-self-center"}}
+            {{/if}}
+            <div>
+                <h1 class="mb-6 font-serif text-ink" style="font-size: clamp(2.5rem, 1.6rem + 3vw, 4.25rem); line-height: 1.08;">{{name}}</h1>
+                {{#if bio}}
+                    <p class="m-0 max-w-[36rem] text-[1.25rem] leading-relaxed {{#unless profile_image}}mx-auto{{/unless}}">{{bio}}</p>
+                {{/if}}
+                <div class="mt-8 flex flex-wrap items-center gap-2.5 {{#unless profile_image}}justify-center{{/unless}}">
+                    {{#if website}}
+                        <a href="{{website}}" target="_blank" rel="noopener" aria-label="{{t "Visit {name}'s website" name=name}}" class="pill pill-sm pill-outline">{{t "Website"}}</a>
+                    {{/if}}
+                    {{#social_accounts this}}
+                        <a href="{{href}}" target="_blank" rel="noopener" aria-label="{{name}}"
+                            class="flex h-10 w-10 items-center justify-center rounded-full border border-rule text-ink hover:border-ink">
+                            {{#> (concat "icons/" type)}}
+                                <span class="text-xs">{{name}}</span>
+                            {{/undefined}}
+                        </a>
+                    {{/social_accounts}}
+                </div>
+            </div>
+        </header>
+    {{/author}}
+    {{> post-grid}}
+</main>
+
+{{> footer}}

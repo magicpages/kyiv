@@ -1,0 +1,2 @@
+{{!-- The practice line: the part of the site title after the first "|".
+A title without "|" is used whole. --}}{{#foreach (split @site.title separator="|")}}{{#if @first}}{{#if @last}}{{this}}{{/if}}{{/if}}{{#match @number 2}}{{this}}{{/match}}{{/foreach~}}

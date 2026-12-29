@@ -1,0 +1,13 @@
+{{!-- The post archive: a grid of post cards, then pagination. Used by index, tag, author and blog. --}}
+<div class="wrap section pt-0 lg:pt-0">
+    {{#if posts}}
+        <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+            {{#foreach posts}}
+                {{> post-card}}
+            {{/foreach}}
+        </div>
+    {{else}}
+        <p class="m-0 text-center text-xl">{{t "No posts to display"}}</p>
+    {{/if}}
+    {{pagination}}
+</div>

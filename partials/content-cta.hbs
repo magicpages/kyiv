@@ -1,0 +1,23 @@
+{{{html}}}
+{{!-- Rendered inside .gh-content; screen.css styles the box under "Paywall CTA", because Ghost's own CSS for .gh-post-upgrade-cta would otherwise win. --}}
+<aside class="gh-post-upgrade-cta">
+    <div class="rounded-3xl bg-tint px-8 py-12 text-center md:px-14">
+        {{#has visibility="paid"}}
+            <h2 class="mb-7 font-serif">{{t "This post is for paying subscribers only"}}</h2>
+        {{/has}}
+        {{#has visibility="members"}}
+            <h2 class="mb-7 font-serif">{{t "This post is for subscribers only"}}</h2>
+        {{/has}}
+        {{#has visibility="tiers"}}
+            <h2 class="mb-7 font-serif">{{t "This post is for specific tier subscribers only"}}</h2>
+        {{/has}}
+        <div class="flex flex-wrap items-center justify-center gap-3">
+            {{#if @member}}
+                <a href="#/portal/account/plans" data-portal="account/plans" class="pill pill-deep !text-on-deep !no-underline">{{t "Upgrade your account"}}</a>
+            {{else}}
+                <a href="#/portal/signup" data-portal="signup" class="pill pill-deep !text-on-deep !no-underline">{{t "Subscribe Now"}}</a>
+                <a href="#/portal/signin" data-portal="signin" class="pill pill-outline !text-ink !no-underline hover:!text-page">{{t "Sign in"}}</a>
+            {{/if}}
+        </div>
+    </div>
+</aside>

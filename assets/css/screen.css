@@ -1,0 +1,794 @@
+/* Kyiv 3 */
+@import './fonts.css';
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+/* -------------------------------------------------------------------------
+  Colour. The owner sets two colours: Ghost's accent (Settings > Design >
+  Brand) and the page background (theme setting background_color, written to
+  --page in default.hbs). Everything else is mixed from those two with fixed
+  ratios, chosen so every accent passes WCAG AA without measuring:
+  large accent text (>= 24px) 3:1, small accent text 4.5:1, white on --deep 4.5:1.
+  ------------------------------------------------------------------------- */
+:root {
+  --page: #faf7f0;
+  --accent: var(--ghost-accent-color, #3e7d4e);
+
+  --color-page: var(--page);
+  --color-ink: #1e2621;
+  --color-body: #4a544d;
+  --color-muted: #5c655d;
+  --color-rule: #d8d1c2;
+  --color-on-deep: #f4f1e8;
+  --color-on-deep-muted: #b4beb5;
+  --color-accent: var(--accent);
+
+  /* Fallbacks for browsers without color-mix(): a neutral green set */
+  --color-paper: #f1ebdf;
+  --color-tint: #e3eadf;
+  --color-deep: #1d3524;
+  --color-accent-large: #2b5837;
+  --color-accent-small: #22452b;
+  --color-soft: #bbd2c1;
+}
+
+@supports (color: color-mix(in srgb, red, blue)) {
+  :root {
+    --color-paper: color-mix(in srgb, var(--page) 92%, #6b5433);
+    --color-tint: color-mix(in srgb, var(--accent) 14%, var(--page));
+    --color-deep: color-mix(in srgb, var(--accent) 35%, black);
+    --color-accent-large: color-mix(in srgb, var(--accent) 70%, black);
+    --color-accent-small: color-mix(in srgb, var(--accent) 55%, black);
+    --color-soft: color-mix(in srgb, var(--accent) 35%, white);
+  }
+}
+
+/* -------------------------------------------------------------------------
+  Base
+  ------------------------------------------------------------------------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-page font-sans text-body antialiased;
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-serif font-normal text-ink;
+    line-height: 1.1;
+  }
+
+  a {
+    @apply transition-colors duration-200;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-small);
+    outline-offset: 3px;
+  }
+}
+
+/* Skip link: off-screen until it gets keyboard focus */
+.skip-link {
+  @apply fixed left-4 top-4 z-50 -translate-y-24 rounded-full bg-deep px-5 py-3 text-base font-medium text-on-deep transition-transform;
+}
+
+.skip-link:focus {
+  @apply translate-y-0;
+}
+
+/* -------------------------------------------------------------------------
+  Layout
+  ------------------------------------------------------------------------- */
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-wrap px-6 lg:px-0;
+  }
+
+  @media (min-width: 1024px) and (max-width: 1312px) {
+    .wrap {
+      @apply px-8;
+    }
+  }
+
+  .section {
+    @apply py-20 lg:py-28;
+  }
+
+  .section-title {
+    @apply font-serif text-ink;
+    font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.75rem);
+    line-height: 1.1;
+  }
+
+  .mono {
+    @apply font-mono uppercase text-muted;
+    font-size: 0.8125rem;
+    letter-spacing: 0.09em;
+  }
+
+  /* Pills */
+  .pill {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-base font-medium leading-snug transition;
+  }
+
+  .pill-sm {
+    @apply px-5 py-2.5 text-[0.9375rem];
+  }
+
+  .pill-deep {
+    @apply bg-deep text-on-deep;
+  }
+
+  .pill-deep:hover {
+    @apply bg-ink;
+  }
+
+  .pill-outline {
+    @apply border border-ink text-ink;
+  }
+
+  .pill-outline:hover {
+    @apply bg-ink text-page;
+  }
+
+  .pill-light {
+    @apply bg-page text-deep;
+  }
+
+  .pill-light:hover {
+    @apply bg-tint;
+  }
+
+  .pill-ghost {
+    @apply border border-on-deep-muted text-on-deep;
+  }
+
+  .pill-ghost:hover {
+    @apply border-on-deep;
+  }
+
+  /* Portrait: the shape comes from the portrait_shape setting. The accent
+    block behind it is Kyiv's offset border, kept from v2. */
+  .portrait {
+    @apply relative isolate m-0;
+  }
+
+  .portrait::after {
+    content: '';
+    @apply absolute inset-0 -z-10 bg-accent;
+    transform: translate(16px, 16px);
+    border-radius: inherit;
+  }
+
+  .portrait img {
+    @apply block h-full w-full object-cover;
+    aspect-ratio: 4 / 5;
+    object-position: 50% 15%;
+    border-radius: inherit;
+  }
+
+  .portrait-placeholder {
+    @apply flex items-center justify-center bg-tint;
+    aspect-ratio: 4 / 5;
+    border-radius: inherit;
+  }
+}
+.portrait--arch {
+  border-radius: 999px 999px 12px 12px;
+}
+.portrait--rounded {
+  border-radius: 20px;
+}
+.portrait--rectangle {
+  border-radius: 4px;
+}
+.portrait--circle {
+  border-radius: 9999px;
+}
+.portrait--circle img {
+  aspect-ratio: 1;
+}
+.portrait--original {
+  border-radius: 4px;
+}
+.portrait--original img {
+  aspect-ratio: auto;
+  object-fit: initial;
+}
+
+/* -------------------------------------------------------------------------
+  Header and navigation
+  ------------------------------------------------------------------------- */
+.site-nav a {
+  @apply font-medium text-ink;
+}
+
+.site-nav a:hover,
+.site-nav .nav-current a {
+  @apply text-accent-small;
+}
+
+/* -------------------------------------------------------------------------
+  Hero: the #hero page's content and the booking button share one row.
+  ------------------------------------------------------------------------- */
+.hero-copy {
+  @apply flex flex-wrap items-center gap-3.5;
+}
+
+.hero-copy > .hero-content {
+  display: contents;
+}
+
+.hero-copy h1,
+.hero-copy h2 {
+  @apply order-1 w-full font-serif text-ink;
+  font-size: clamp(2.75rem, 1.5rem + 4.4vw, 5rem);
+  line-height: 1.06;
+}
+
+.hero-copy h1 em,
+.hero-copy h2 em,
+.hero-copy h1 i,
+.hero-copy h2 i {
+  @apply italic text-accent-large;
+}
+
+.hero-copy p {
+  @apply order-2 mb-4 mt-3 w-full max-w-[34rem] text-body;
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+
+.hero-copy .hero-book {
+  @apply order-3;
+}
+
+/* Ghost's card CSS loads after this file, so card overrides start with #main. */
+#main .hero-copy .kg-button-card {
+  @apply order-4 m-0 w-auto;
+}
+
+#main .hero-copy .kg-button-card a.kg-btn {
+  @apply inline-flex items-center rounded-full border border-ink bg-transparent px-6 py-3.5 text-base font-medium text-ink;
+  height: auto;
+  font-family: inherit;
+  line-height: 1.375;
+}
+
+#main .hero-copy .kg-button-card a.kg-btn:hover {
+  @apply bg-ink text-page opacity-100;
+}
+
+/* -------------------------------------------------------------------------
+  Strip of specialties
+  ------------------------------------------------------------------------- */
+.strip {
+  @apply overflow-hidden bg-deep;
+}
+
+.strip-track {
+  @apply flex w-max;
+  animation: strip 60s linear infinite;
+}
+
+.strip:hover .strip-track {
+  animation-play-state: paused;
+}
+
+.strip-list {
+  @apply flex shrink-0 items-center gap-8 py-5 pr-8;
+}
+
+.strip-list a {
+  @apply whitespace-nowrap font-serif italic text-on-deep;
+  font-size: 1.625rem;
+  line-height: 1.15;
+}
+
+.strip-list a:hover {
+  @apply text-soft;
+}
+
+.strip-list li + li::before {
+  content: '✶';
+  @apply mr-8 text-lg not-italic text-on-deep-muted;
+}
+
+.strip-list li {
+  @apply flex items-center;
+}
+
+@keyframes strip {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strip-track {
+    animation: none;
+  }
+}
+
+/* -------------------------------------------------------------------------
+  "Is this you": an ordered list, numbered by CSS
+  ------------------------------------------------------------------------- */
+.signs ol {
+  @apply m-0 grid list-none gap-x-8 p-0 md:grid-cols-2 lg:grid-cols-3;
+  counter-reset: sign;
+}
+
+.signs li {
+  @apply flex gap-5 border-t border-rule pb-10 pt-7 text-ink;
+  counter-increment: sign;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.signs li::before {
+  content: counter(sign, decimal-leading-zero);
+  @apply mono shrink-0 pt-1.5 text-accent-small;
+}
+
+.signs li:last-child {
+  @apply text-accent-small;
+}
+
+/* -------------------------------------------------------------------------
+  Quote band
+  ------------------------------------------------------------------------- */
+.quote p {
+  @apply m-0 font-serif italic text-ink;
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 3.25rem);
+  line-height: 1.2;
+}
+
+/* -------------------------------------------------------------------------
+  Services: Ghost product cards laid out as rows
+  ------------------------------------------------------------------------- */
+#main .services .kg-product-card {
+  @apply m-0 w-full border-t border-rule;
+}
+
+#main .services .kg-product-card:last-of-type {
+  @apply border-b;
+}
+
+#main .services .kg-product-card .kg-product-card-container {
+  @apply grid max-w-none items-center gap-x-12 gap-y-3 rounded-none border-0 bg-transparent px-0 py-9 text-body shadow-none;
+  grid-template-columns: 1fr;
+  font-family: inherit;
+}
+
+@media (min-width: 1024px) {
+  #main .services .kg-product-card .kg-product-card-container {
+    grid-template-columns: 27.5rem 1fr auto;
+    grid-template-areas: 'title text button';
+  }
+
+  #main .services .kg-product-card-title-container {
+    grid-area: title;
+  }
+  #main .services .kg-product-card-description {
+    grid-area: text;
+  }
+  #main .services .kg-product-card a.kg-product-card-button {
+    grid-area: button;
+  }
+}
+
+#main .services .kg-product-card-image,
+#main .services .kg-product-card-rating {
+  display: none;
+}
+
+#main .services .kg-product-card h4.kg-product-card-title {
+  @apply m-0 font-serif font-normal text-ink;
+  font-size: clamp(2rem, 1.6rem + 1.2vw, 2.75rem);
+  line-height: 1.12;
+}
+
+#main .services .kg-product-card .kg-product-card-description,
+#main .services .kg-product-card .kg-product-card-description p {
+  @apply m-0 text-body opacity-100;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+#main .services .kg-product-card-description strong {
+  @apply font-bold text-ink;
+}
+
+#main .services .kg-product-card a.kg-product-card-button {
+  @apply pill pill-sm pill-outline m-0 h-auto w-auto justify-self-start bg-transparent;
+  font-family: inherit;
+}
+
+#main .services .kg-product-card:first-of-type a.kg-product-card-button {
+  @apply border-deep bg-deep text-on-deep;
+}
+
+#main .services .kg-product-card a.kg-product-card-button::after {
+  content: '';
+  @apply inline-block h-3.5 w-3.5;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10 10 4M5 4h5v5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 10 10 4M5 4h5v5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+/* -------------------------------------------------------------------------
+  Steps: an ordered list with bold first words
+  ------------------------------------------------------------------------- */
+.steps ol {
+  @apply relative m-0 grid list-none gap-y-10 p-0 md:grid-cols-2 lg:grid-flow-col lg:auto-cols-fr lg:grid-cols-none;
+  counter-reset: step;
+}
+
+@media (min-width: 1024px) {
+  .steps ol {
+    @apply pt-14;
+  }
+
+  .steps ol::before {
+    content: '';
+    @apply absolute left-0 right-0 top-[0.6875rem] border-t-[1.5px] border-dashed border-accent;
+  }
+}
+
+.steps li {
+  @apply relative flex flex-col items-center px-7 text-center text-body;
+  counter-increment: step;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+@media (min-width: 1024px) {
+  .steps li::after {
+    content: '';
+    @apply absolute -top-14 left-1/2 h-3.5 w-3.5 -translate-x-1/2 rounded-full bg-deep;
+    margin-top: 0.25rem;
+  }
+
+  .steps li:last-child::after {
+    @apply h-[22px] w-[22px] bg-accent;
+    margin-top: 0;
+  }
+}
+
+.steps li::before {
+  content: var(--step-label, 'Step') ' ' counter(step);
+  @apply mono mb-2.5 text-xs text-accent-small;
+}
+
+.steps li strong {
+  @apply mb-2.5 block font-serif font-normal text-ink;
+  font-size: 1.625rem;
+  line-height: 1.2;
+}
+
+/* -------------------------------------------------------------------------
+  FAQ: Ghost toggle cards
+  ------------------------------------------------------------------------- */
+#main .faq .kg-toggle-card {
+  @apply m-0 rounded-none border-0 border-t border-rule bg-transparent px-0 py-6 shadow-none;
+}
+
+#main .faq .kg-toggle-card:last-of-type {
+  @apply border-b;
+}
+
+#main .faq .kg-toggle-heading {
+  @apply flex items-center justify-between gap-6;
+}
+
+#main .faq .kg-toggle-card h4.kg-toggle-heading-text {
+  @apply m-0 font-serif font-normal text-ink;
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+#main .faq .kg-toggle-card-icon {
+  @apply m-0 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-solid border-rule text-ink;
+}
+
+#main .faq .kg-toggle-card[data-kg-toggle-state='open'] .kg-toggle-card-icon {
+  @apply border-deep bg-deep text-on-deep;
+}
+
+#main .faq .kg-toggle-heading svg {
+  @apply h-3.5 w-3.5;
+  color: currentColor;
+}
+
+#main .faq .kg-toggle-card .kg-toggle-content,
+#main .faq .kg-toggle-card .kg-toggle-content p {
+  @apply max-w-[40rem] text-body;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+/* -------------------------------------------------------------------------
+  Contact block (the #contact page): first paragraph is the address,
+  h4s are labels. Used in the closing card and in the footer.
+  ------------------------------------------------------------------------- */
+.contact-card > *:first-child {
+  @apply mb-5 border-b border-rule pb-5 font-serif text-ink;
+  font-size: 1.625rem;
+  line-height: 1.3;
+}
+
+/* Labels: H3 keeps the heading order under the section's H2; H4 still works. */
+.contact-card h3,
+.contact-card h4 {
+  @apply mono mb-0.5 mt-4 text-[0.6875rem];
+}
+
+.contact-card p {
+  @apply m-0 font-medium text-ink;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.contact-card a {
+  @apply underline decoration-rule underline-offset-4 hover:decoration-ink;
+}
+
+.footer-contact p {
+  @apply m-0 font-medium text-ink;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.footer-contact h3,
+.footer-contact h4 {
+  @apply hidden;
+}
+
+.footer-note p {
+  @apply m-0;
+}
+
+/* Secondary navigation in the footer legal row */
+.legal-nav ul {
+  @apply flex flex-wrap gap-x-5 gap-y-1;
+}
+
+.legal-nav a,
+.legal-nav button {
+  @apply mono text-[0.6875rem] hover:text-ink;
+}
+
+.footer-pages a {
+  @apply font-medium text-ink hover:text-accent-small;
+}
+
+/* -------------------------------------------------------------------------
+  Post and page content
+  ------------------------------------------------------------------------- */
+.gh-content {
+  @apply text-body;
+  font-size: 1.1875rem;
+  line-height: 1.7;
+  overflow-wrap: break-word;
+}
+
+.gh-content > * {
+  @apply mx-auto max-w-read;
+}
+
+.gh-content > * + * {
+  margin-top: 1.5rem;
+}
+
+.gh-content > p:first-child {
+  @apply font-serif text-ink;
+  font-size: 1.75rem;
+  line-height: 1.43;
+}
+
+.gh-content h2,
+.gh-content h3,
+.gh-content h4 {
+  @apply font-serif text-ink;
+  margin-top: 3rem;
+}
+
+.gh-content h2 {
+  font-size: 2.25rem;
+  line-height: 1.15;
+}
+.gh-content h3 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+.gh-content h4 {
+  font-size: 1.375rem;
+  line-height: 1.3;
+}
+
+.gh-content h2 + *,
+.gh-content h3 + *,
+.gh-content h4 + * {
+  margin-top: 1rem;
+}
+
+.gh-content a {
+  @apply text-accent-small underline decoration-1 underline-offset-4;
+  overflow-wrap: anywhere;
+}
+
+/* Code wraps instead of scrolling: a scrolling box would need its own focus
+  stop to be reachable by keyboard. */
+.gh-content pre {
+  @apply rounded-2xl;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.gh-content table {
+  @apply w-full border-collapse text-base;
+  table-layout: fixed;
+}
+
+.gh-content th,
+.gh-content td {
+  @apply border-b border-rule px-2 py-2 text-left align-top;
+  overflow-wrap: anywhere;
+}
+
+#main .gh-content .kg-bookmark-description,
+#main .gh-content .kg-bookmark-metadata,
+#main .gh-content .kg-bookmark-author,
+#main .gh-content .kg-bookmark-publisher {
+  @apply text-body opacity-100;
+}
+
+#main .gh-content .kg-audio-time,
+#main .gh-content .kg-audio-duration,
+#main .gh-content .kg-file-card-metadata,
+#main .gh-content .kg-file-card-filesize,
+#main .gh-content .kg-file-card-caption {
+  @apply text-muted opacity-100;
+}
+
+/* Ghost's card CSS removes the outline from some card controls */
+#main .gh-content input:focus-visible,
+#main .gh-content button:focus-visible {
+  outline: 2px solid var(--color-accent-small);
+  outline-offset: 2px;
+}
+
+.gh-content strong {
+  @apply text-ink;
+}
+
+.gh-content ul,
+.gh-content ol {
+  @apply pl-6;
+}
+
+.gh-content ul {
+  list-style: disc;
+}
+.gh-content ol {
+  list-style: decimal;
+}
+
+.gh-content li + li {
+  margin-top: 0.5rem;
+}
+
+.gh-content blockquote:not(.kg-blockquote-alt) {
+  @apply border-l-2 border-accent pl-6 font-serif italic text-ink;
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+
+.gh-content blockquote.kg-blockquote-alt {
+  @apply text-center font-serif italic text-accent-large;
+  font-size: 2rem;
+  line-height: 1.3;
+}
+
+.gh-content hr {
+  @apply border-rule;
+}
+
+.gh-content figcaption {
+  @apply mt-3 text-center text-sm text-muted;
+}
+
+.gh-content .kg-width-wide {
+  @apply max-w-[1040px];
+}
+
+.gh-content .kg-width-full {
+  @apply max-w-none;
+}
+
+.gh-content .kg-width-full img {
+  @apply w-full;
+}
+
+.gh-content img {
+  @apply rounded-2xl;
+}
+
+.gh-content .kg-width-full img {
+  @apply rounded-none;
+}
+
+#main .gh-content .kg-card:not(.kg-button-card):not(.kg-callout-card):not(.kg-header-card) {
+  @apply mt-10;
+}
+
+#main .gh-content .kg-callout-card {
+  @apply rounded-2xl;
+}
+
+#main .gh-content .kg-toggle-card,
+#main .gh-content .kg-product-card-container,
+#main .gh-content .kg-bookmark-container,
+#main .gh-content .kg-audio-card,
+#main .gh-content .kg-file-card-container {
+  @apply rounded-2xl border border-solid border-rule bg-page shadow-none;
+}
+
+#main .gh-content .kg-bookmark-container {
+  @apply no-underline;
+  color: inherit;
+}
+
+#main .gh-content .kg-button-card a.kg-btn,
+#main .gh-content .kg-product-card a.kg-product-card-button {
+  @apply rounded-full font-medium no-underline;
+  font-family: inherit;
+}
+
+#main .gh-content .kg-button-card a.kg-btn-accent,
+#main .gh-content .kg-product-card a.kg-product-card-btn-accent {
+  @apply bg-deep text-on-deep;
+}
+
+.gh-content .kg-embed-card iframe {
+  @apply w-full;
+  aspect-ratio: 16 / 9;
+  height: auto;
+}
+
+/* Paywall CTA. Ghost's own CSS colours this heading white, so #main wins. */
+.gh-post-upgrade-cta {
+  @apply mx-auto mt-12 max-w-read;
+}
+
+#main .gh-post-upgrade-cta h2 {
+  @apply mt-0 text-ink;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+/* Members forms */
+form[data-members-form] .loading,
+form[data-members-form] .success,
+form[data-members-form] .error {
+  display: none;
+}
+
+form[data-members-form].loading .loading,
+form[data-members-form].success .success,
+form[data-members-form].error .error {
+  display: block;
+}
