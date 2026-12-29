@@ -32,7 +32,7 @@ The social icons in `partials/icons/` (except `arrow.hbs`, which is ours) are fr
 
 ## Screenshot
 
-`assets/screenshot-desktop.png` shows a demo site. The portrait in it is a photo by [Amy Hirschi](https://unsplash.com/@amyhirschi) on [Unsplash](https://unsplash.com/photos/frDwhQc9Stk), used under the [Unsplash License](https://unsplash.com/license). Olena Kovalenko and her practice are made up for the demo.
+`assets/screenshot-desktop.png` shows the demo site, a made-up cooking school. The portrait in it is a photo by [Amy Hirschi](https://unsplash.com/@amyhirschi) on [Unsplash](https://unsplash.com/photos/frDwhQc9Stk), used under the [Unsplash License](https://unsplash.com/license). Olena Kovalenko and her cooking school are made up for the demo.
 
 ## Ghost
 
