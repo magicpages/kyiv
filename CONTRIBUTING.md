@@ -18,7 +18,7 @@ npm test            # build, then gscan against Ghost 6.x
 npm run zip         # package dist/theme-kyiv.zip
 ```
 
-Link or mount the repository into your Ghost's `content/themes/kyiv`, then activate it under **Settings → Design → Change theme**. Ghost picks up `.hbs` changes on the next request in development mode; CSS and JS changes need `npm run dev` or `npm run build`.
+Link or mount the repository into your Ghost's `content/themes/kyiv`, then activate it under **Settings → Design & branding → Change theme**. Ghost picks up `.hbs` changes on the next request in development mode; CSS and JS changes need `npm run dev` or `npm run build`.
 
 **`assets/built/` is committed, and your pull request must include it.** Ghost can install a theme straight from a repository archive, which only contains tracked files. Run `npm run build` before committing any change to CSS, JS or templates (Tailwind scans the templates, so a new utility class is a CSS change). CI rebuilds and fails when the committed output doesn't match.
 

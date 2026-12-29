@@ -92,7 +92,7 @@
       "cta_url": {
         "type": "text",
         "default": "/contact/",
-        "description": "Booking link: header, hero, services, closing section and the end of posts"
+        "description": "Booking link: header, hero, closing section and the end of posts"
       },
       "cta_url_text": {
         "type": "text",

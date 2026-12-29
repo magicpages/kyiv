@@ -22,7 +22,7 @@ Each section comes from a page you write in the Ghost editor, so there is nothin
 
 ## Colour
 
-Kyiv takes one colour from you: Ghost's accent colour (**Settings → Design → Brand**). The theme mixes the light bands, the dark sections and the text shades from it with CSS, using fixed ratios that keep text readable whatever accent you pick. The page colour is a theme setting.
+Kyiv takes one colour from you: Ghost's accent colour (**Settings → Design & branding → Customize → Brand**). The theme mixes the light bands, the dark sections and the text shades from it with CSS, using fixed ratios that keep text readable whatever accent you pick. The page colour is a theme setting.
 
 ## Settings
 
@@ -34,7 +34,7 @@ The theme's own text is translated into English, French, German, Spanish and Ukr
 
 ## Requirements and installation
 
-Ghost 6.38 or later. Download `theme-kyiv.zip` from the [releases](https://github.com/magicpages/kyiv/releases) and upload it under **Settings → Design → Change theme → Upload theme**. On Magic Pages, Kyiv is already available in your theme list.
+Ghost 6.38 or later. Download `theme-kyiv.zip` from the [releases](https://github.com/magicpages/kyiv/releases) and upload it under **Settings → Design & branding → Change theme → Upload theme**. On Magic Pages, Kyiv is already available in your theme list.
 
 Then set it up: [CUSTOMIZATION.md](CUSTOMIZATION.md) lists the pages each homepage section reads and the theme settings.
 
