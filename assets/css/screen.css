@@ -309,7 +309,9 @@
   @apply text-soft;
 }
 
-.strip-list li + li::before {
+/* On every item, not only between them: the strip loops two copies of the list,
+  so the first item of the second copy needs its star too. */
+.strip-list li::before {
   content: '✶';
   @apply mr-8 text-lg not-italic text-on-deep-muted;
 }
