@@ -8,7 +8,7 @@ Each homepage section reads a page that carries an internal tag (a tag whose nam
 
 | Section | Source | What the theme uses |
 |---|---|---|
-| Hero | page tagged `#hero` | The content: a heading (set words in italic in the editor and they show in the accent colour), a paragraph, and optionally a button card for a second button. The feature image and its alt text are the portrait. Without this page the hero shows the site title, the site description and the cover image. |
+| Hero | page tagged `#hero` | The content: a heading (set words in italic in the editor and they show in the accent colour), a paragraph, and optionally a button card for a second button. The feature image and its alt text are the portrait. Without this page the hero shows the site title, the site description and the cover image, plus a link to the setup guide for whoever is setting up the site. |
 | Topics strip | pages tagged `#features` | Their titles, each linking to its page, sorted by slug, at most 20 |
 | "Is this you?" | page tagged `#audience` | Title as the heading, a numbered list as the items |
 | Quote | pages tagged `#testimonials` | The featured one (or the first): content is the quote, title is the name |

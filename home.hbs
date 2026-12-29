@@ -9,21 +9,28 @@
     and cover image stand in. --}}
     <section class="hero">
         <div class="wrap grid items-center gap-14 pb-20 pt-10 lg:grid-cols-[minmax(0,1fr)_480px] lg:gap-20 lg:pb-24">
+            {{!-- {{#get}} runs its main block even when nothing matches, so the
+            fallback hangs off {{#if pages}}, not off {{#get}}'s {{else}}. --}}
             {{#get "pages" filter="tag:hash-hero" limit="1"}}
-                {{#foreach pages}}
+                {{#if pages}}
+                    {{#foreach pages}}
+                        <div class="hero-copy">
+                            <div class="hero-content">{{content}}</div>
+                            {{> hero-book}}
+                        </div>
+                        {{> portrait photo=feature_image alt=feature_image_alt eager=true class="w-full max-w-[480px] justify-self-center lg:justify-self-end"}}
+                    {{/foreach}}
+                {{else}}
                     <div class="hero-copy">
-                        <div class="hero-content">{{content}}</div>
+                        {{!-- Only on a homepage nobody has set up yet: points the
+                        publisher to the setup guide. Gone once a #hero page exists. --}}
+                        <p class="setup-note">{{t "Setting up Kyiv?"}} <a href="https://www.magicpages.co/themes/kyiv/docs/kyiv-theme-1-basic-setup/">{{t "Read the setup guide"}} <span aria-hidden="true">→</span></a></p>
+                        <h1>{{> site-name}}</h1>
+                        {{#if @site.description}}<p>{{@site.description}}</p>{{/if}}
                         {{> hero-book}}
                     </div>
-                    {{> portrait photo=feature_image alt=feature_image_alt eager=true class="w-full max-w-[480px] justify-self-center lg:justify-self-end"}}
-                {{/foreach}}
-            {{else}}
-                <div class="hero-copy">
-                    <h1>{{> site-name}}</h1>
-                    {{#if @site.description}}<p>{{@site.description}}</p>{{/if}}
-                    {{> hero-book}}
-                </div>
-                {{> portrait photo=@site.cover_image alt=@site.title eager=true class="w-full max-w-[480px] justify-self-center lg:justify-self-end"}}
+                    {{> portrait photo=@site.cover_image alt=@site.title eager=true class="w-full max-w-[480px] justify-self-center lg:justify-self-end"}}
+                {{/if}}
             {{/get}}
         </div>
     </section>

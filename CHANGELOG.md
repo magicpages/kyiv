@@ -21,6 +21,7 @@ Kyiv 3 is a redesign for practitioners who want bookings. It keeps the theme's p
 - `portrait_shape`: arch, rounded, rectangle, circle, or the original image without a crop.
 - `post_ending`: a booking box, a newsletter sign-up, or nothing.
 - The homepage shows your featured posts, or the latest ones when none are featured.
+- A fresh homepage links to the setup guide until you create a `#hero` page.
 - Services from Ghost product cards, laid out as rows with price and button.
 - FAQ from toggle cards; steps and "is this you" from numbered lists.
 - Footer with contact details, social accounts, an optional highlighted note and the secondary navigation as legal links. The short name comes from the site title before the first `|`.

@@ -250,6 +250,15 @@
   line-height: 1.6;
 }
 
+.hero-copy p.setup-note {
+  @apply order-none mb-6 mt-0 w-auto max-w-none rounded-full bg-tint px-5 py-2 text-base text-ink;
+  line-height: 1.5;
+}
+
+.hero-copy p.setup-note a {
+  @apply font-semibold underline underline-offset-4;
+}
+
 .hero-copy .hero-book {
   @apply order-3;
 }
