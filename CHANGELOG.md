@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 3.0.1
+
+### Changed
+
+- The homepage no longer has the scrolling strip of `#features` page titles. Its links were hard to read and hard to click while they moved, and it kept moving while a keyboard user tabbed through them, since it only paused under the mouse. Pages tagged `#features` stay published; Kyiv no longer lists them.
+- The header and hero on the homepage sit on the paper tone, so the first section below starts on the page colour.
+
 ## 3.0.0
 
 Kyiv 3 is a redesign for practitioners who want bookings. It keeps the theme's purpose and changes how the homepage is built, so existing sites need some setup after updating.
