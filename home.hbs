@@ -1,5 +1,6 @@
 {{!< default}}
-{{> header}}
+{{!-- The homepage opens on the paper tone, header and hero as one block. --}}
+{{> header class="bg-paper"}}
 
 <main id="main">
 
@@ -7,7 +8,7 @@
     in the editor), the paragraph and an optional button card; its feature
     image is the portrait. Without a #hero page the site title, description
     and cover image stand in. --}}
-    <section class="hero">
+    <section class="hero bg-paper">
         <div class="wrap grid items-center gap-14 pb-20 pt-10 lg:grid-cols-[minmax(0,1fr)_480px] lg:gap-20 lg:pb-24">
             {{!-- {{#get}} runs its main block even when nothing matches, so the
             fallback hangs off {{#if pages}}, not off {{#get}}'s {{else}}. --}}
@@ -34,23 +35,6 @@
             {{/get}}
         </div>
     </section>
-
-    {{!-- Strip: titles of the #features pages, each linking to its page. --}}
-    {{#get "pages" filter="tag:hash-features" order="slug asc" limit="20"}}
-        {{#if pages}}
-            <section class="strip" aria-label="{{t "Topics"}}">
-                <div class="strip-track">
-                    <ul class="strip-list">
-                        {{#foreach pages}}<li><a href="{{url}}">{{title}}</a></li>{{/foreach}}
-                    </ul>
-                    {{!-- Second copy for the seamless loop; hidden from assistive tech. --}}
-                    <ul class="strip-list" aria-hidden="true">
-                        {{#foreach pages}}<li><a href="{{url}}" tabindex="-1">{{title}}</a></li>{{/foreach}}
-                    </ul>
-                </div>
-            </section>
-        {{/if}}
-    {{/get}}
 
     {{!-- "Is this you": the page tagged #audience, an ordered list. --}}
     {{#get "pages" filter="tag:hash-audience" limit="1"}}

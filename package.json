@@ -2,7 +2,7 @@
   "name": "theme-kyiv",
   "description": "A Ghost theme for practitioners who want bookings",
   "demo": "https://kyiv.magicpages.co/",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "engines": {
     "ghost": ">=6.38.0"
   },

@@ -8,15 +8,14 @@ Kyiv is a Ghost theme for practitioners who want bookings: therapists, coaches, 
 
 1. A header with the booking button and, if set, the phone number
 2. A hero with your headline, one sentence, the booking button and your portrait
-3. A strip with your specialties
-4. "Is this you?": the situations your visitors recognise
-5. One client quote
-6. Your services with duration and price, each with a booking button
-7. How the first sessions work, step by step
-8. About you
-9. Frequently asked questions
-10. A closing section with the booking button, your phone and your contact details
-11. A footer with your address, social accounts, an optional note (holidays, a waiting list, emergency contacts) and your legal pages
+3. "Is this you?": the situations your visitors recognise
+4. One client quote
+5. Your services with duration and price, each with a booking button
+6. How the first sessions work, step by step
+7. About you
+8. Frequently asked questions
+9. A closing section with the booking button, your phone and your contact details
+10. A footer with your address, social accounts, an optional note (holidays, a waiting list, emergency contacts) and your legal pages
 
 Each section comes from a page you write in the Ghost editor, so there is nothing to code. A section without its page doesn't show. [CUSTOMIZATION.md](CUSTOMIZATION.md) lists which page feeds which section.
 

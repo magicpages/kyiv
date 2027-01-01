@@ -24,13 +24,10 @@ test.describe('homepage', () => {
   test('shows every section, in order, from its tagged page', async ({ page }) => {
     const order = await page.$$eval('main#main > section', (sections) =>
       sections.map(
-        (s) =>
-          s.id ||
-          [...s.classList].find((c) => ['hero', 'strip', 'quote'].includes(c)) ||
-          s.className,
+        (s) => s.id || [...s.classList].find((c) => ['hero', 'quote'].includes(c)) || s.className,
       ),
     );
-    const expected = ['hero', 'strip', 'audience', 'quote', 'services', 'steps', 'about', 'faq'];
+    const expected = ['hero', 'audience', 'quote', 'services', 'steps', 'about', 'faq'];
     expect(order.slice(0, expected.length)).toEqual(expected);
     expect(order).toContain('contact');
   });
