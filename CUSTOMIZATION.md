@@ -1,6 +1,6 @@
 # Kyiv customization guide
 
-Kyiv 3 needs no code for the things customers most often asked support for: contact details in the footer, switching sections off, button labels, the portrait shape and readable colours. This guide covers where each part of the site gets its content, the theme settings, and the CSS classes you can use to hide elements with code injection.
+Kyiv needs no code for the things customers most often asked support for: contact details in the footer, switching sections off, button labels, the portrait shape and readable colours. This guide covers where each part of the site gets its content, the theme settings, and the CSS classes you can use to hide elements with code injection.
 
 ## Where the homepage gets its content
 
