@@ -7,7 +7,7 @@
 ### Changed
 
 - The homepage no longer has the scrolling strip of `#features` page titles. Its links were hard to read and hard to click while they moved, and it kept moving while a keyboard user tabbed through them, since it only paused under the mouse. Pages tagged `#features` stay published; Kyiv no longer lists them.
-- The header and hero on the homepage sit on the paper tone, so the first section below starts on the page colour.
+- The header and hero on the homepage sit on the paper tone, as one block at the top of the page.
 
 ## 3.0.0
 

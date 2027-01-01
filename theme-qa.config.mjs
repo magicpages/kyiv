@@ -2,7 +2,7 @@
 //
 // On top of the shared base content, Kyiv's homepage needs the pages its
 // sections read: pages with the internal tags #hero, #audience, #services,
-// #steps, #testimonials, #faq, #contact, #footer-note and #features, plus the page
+// #steps, #testimonials, #faq, #contact and #footer-note, plus the page
 // with the slug "about". CUSTOMIZATION.md documents what each one feeds.
 
 export default {
@@ -187,14 +187,6 @@ export default {
         ),
       ],
     });
-
-    for (const title of ['Neurofeedback', 'Biofeedback', 'Sophrology', 'Hypnosis']) {
-      await page({
-        title,
-        tags: ['#features'],
-        cards: [paragraph(`About ${title.toLowerCase()}.`)],
-      });
-    }
 
     await page({ title: 'Contact', slug: 'contact', cards: [paragraph('Call or write to book.')] });
     url('/contact/', { id: 'contact', screenshot: false });
